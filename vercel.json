@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/lumora", "destination": "/lumora.html" },
+    { "source": "/lumora/", "destination": "/lumora.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
