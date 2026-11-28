@@ -65,6 +65,11 @@ function Player({ workout }) {
     return () => clearInterval(timer);
   }, [phase, index, serie]);
 
+  function leave() {
+    if (window.history.state?.idx > 0) navigate(-1);
+    else navigate(`/entreno/${workout.id}`);
+  }
+
   function finish() {
     markWorkout(workout.id, workout.category);
     setPhase('done');
@@ -100,8 +105,17 @@ function Player({ workout }) {
 
   return (
     <div>
-      <p className="text-sm text-coach">{t('work.exercise', { n: index + 1, total: workout.blocks.length })}</p>
-      <h1 className="font-display text-3xl leading-none">{tr(exercise.name)}</h1>
+      <div className="flex items-start gap-3">
+        <button type="button" aria-label={t('work.leave')} onClick={leave} className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-carbon shadow-card">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5 8 12l7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <div className="min-w-0">
+          <p className="text-sm text-coach">{t('work.exercise', { n: index + 1, total: workout.blocks.length })}</p>
+          <h1 className="font-display text-3xl leading-none">{tr(exercise.name)}</h1>
+        </div>
+      </div>
       <div className="mt-4"><MoveArt pose={exercise.pose} /></div>
       {phase === 'rest' ? (
         <Card className="mt-4 text-center">
