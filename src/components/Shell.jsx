@@ -10,6 +10,7 @@ const TABS = [
   { to: '/abdomen', key: 'nav.abs', icon: 'abs' },
   { to: '/progreso', key: 'nav.progress', icon: 'chart' },
   { to: '/bem-estar', key: 'nav.well', icon: 'well' },
+  { to: '/dicas', key: 'nav.tips', icon: 'tips' },
   { to: '/perfil', key: 'nav.profile', icon: 'user' },
 ];
 
@@ -37,6 +38,9 @@ function Icon({ name, active }) {
   if (name === 'well') {
     return <svg width="22" height="22" viewBox="0 0 24 24"><path {...common} d="M12 20s-6-3.6-6-8a3.4 3.4 0 0 1 6-2 3.4 3.4 0 0 1 6 2c0 4.4-6 8-6 8z" /><path d="M8 8c1.2-2 2.2-2.6 3-2" stroke="#6FCF97" strokeWidth="1.8" strokeLinecap="round" fill="none" /></svg>;
   }
+  if (name === 'tips') {
+    return <svg width="22" height="22" viewBox="0 0 24 24"><path {...common} d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.2 11.1c.5.4.8 1 .9 1.6V17h4.6v-1.3c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z" /></svg>;
+  }
   return <svg width="22" height="22" viewBox="0 0 24 24"><path {...common} d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zM5 20a7 7 0 0 1 14 0" /></svg>;
 }
 
@@ -62,7 +66,7 @@ export default function Shell() {
     : null;
   const playing = new URLSearchParams(location.search).get('play') === '1';
   const showNav = onboarded && location.pathname !== '/' && !playing;
-  const showFab = showNav && !location.pathname.startsWith('/dieta/escanear') && location.pathname !== '/bem-estar';
+  const showFab = showNav && !location.pathname.startsWith('/dieta/escanear') && location.pathname !== '/bem-estar' && location.pathname !== '/dicas';
 
   function activeTab(tab) {
     if (workout) {

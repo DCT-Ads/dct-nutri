@@ -18,6 +18,7 @@ import Escanear from './pages/Escanear';
 import Progreso from './pages/Progreso';
 import Perfil from './pages/Perfil';
 import BemEstar from './pages/BemEstar';
+import Dicas from './pages/Dicas';
 
 export default function App() {
   return (
@@ -43,6 +44,7 @@ export default function App() {
         <Route path="/dieta/escanear" element={<Gate><Escanear /></Gate>} />
         <Route path="/progreso" element={<Gate><Progreso /></Gate>} />
         <Route path="/bem-estar" element={<Gate><BemEstar /></Gate>} />
+        <Route path="/dicas" element={<Gate><Dicas /></Gate>} />
         <Route path="/perfil" element={<Gate><Perfil /></Gate>} />
         <Route path="*" element={<Gate><Home /></Gate>} />
       </Route>
