@@ -67,7 +67,7 @@ export default function BemEstar() {
     const audio = audioRef.current;
     if (!audio) return;
     if (guideId === id) {
-      offset.current = audio.currentTime || elapsed;
+      offset.current = audio.currentTime || 0;
       audio.pause();
       setGuideId(null);
       return;
@@ -78,15 +78,14 @@ export default function BemEstar() {
       setElapsed(0);
       track.current = id;
       audio.src = `/wellness/${id}.mp3?v=rain`;
+    } else if (offset.current > 0) {
+      try { audio.currentTime = offset.current; } catch { /* the file is still opening */ }
     }
-    const startAt = same ? offset.current : 0;
-    const play = () => {
-      try { audio.currentTime = startAt; } catch { /* metadata still loading */ }
-      audio.play().catch(() => {});
-    };
-    if (audio.readyState >= 1 && same) play();
-    else audio.addEventListener('loadedmetadata', play, { once: true });
     setGuideId(id);
+    const pending = audio.play();
+    if (pending) {
+      pending.catch(() => setGuideId((current) => (current === id ? null : current)));
+    }
   }
 
   function toggleTask(protocol, task) {

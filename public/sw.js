@@ -1,4 +1,4 @@
-const CACHE = 'dct-nutri-v3';
+const CACHE = 'dct-nutri-v4';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -19,6 +19,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+  if (/\.(mp3|mp4|ogg|wav|webm)$/i.test(new URL(request.url).pathname)) return;
   event.respondWith(
     fetch(request)
       .then((response) => {
