@@ -18,15 +18,6 @@ function doneDays(entry, tasks, length) {
   return count;
 }
 
-function speak(text, language) {
-  if (!window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
-  const line = new SpeechSynthesisUtterance(text);
-  line.lang = language === 'pt' ? 'pt-BR' : language === 'en' ? 'en-US' : 'es-ES';
-  line.rate = 0.92;
-  window.speechSynthesis.speak(line);
-}
-
 export default function BemEstar() {
   const { wellness, setWellness, today, language, t } = useApp();
   const board = wellness || { checkin: '', protocols: {}, night: null };
@@ -35,9 +26,9 @@ export default function BemEstar() {
   const [packed, setPacked] = useState({});
   const [guideId, setGuideId] = useState(null);
   const [elapsed, setElapsed] = useState(0);
-  const spoken = useRef(-1);
   const offset = useRef(0);
   const track = useRef(null);
+  const audioRef = useRef(null);
 
   const recipes = FUNCTIONAL.filter((item) => filter === 'all' || item.tags.includes(filter));
   const activeGuide = GUIDES.find((item) => item.id === guideId);
@@ -49,49 +40,52 @@ export default function BemEstar() {
   }, [cues, elapsed]);
 
   useEffect(() => {
-    if (!guideId) return undefined;
-    const guide = GUIDES.find((item) => item.id === guideId);
-    const lines = guide.cues[language] || guide.cues.es;
-    const total = guide.minutes * 60;
-    const origin = Date.now() - offset.current * 1000;
-    spoken.current = -1;
+    const audio = audioRef.current;
+    if (!audio || !guideId) return undefined;
+    const total = (GUIDES.find((item) => item.id === guideId)?.minutes || 5) * 60;
     const timer = setInterval(() => {
-      const next = Math.min(total, (Date.now() - origin) / 1000);
+      const next = audio.currentTime || 0;
       setElapsed(next);
-      const index = lines.findIndex((item, itemIndex) => item.at <= next && (lines[itemIndex + 1]?.at ?? Infinity) > next);
-      if (index !== spoken.current && lines[index]) {
-        spoken.current = index;
-        speak(lines[index].text, language);
-      }
-      if (next >= total) {
+      if (audio.ended || next >= total - 0.3) {
         offset.current = 0;
+        track.current = null;
+        audio.pause();
+        setElapsed(0);
         setGuideId(null);
       }
     }, 400);
-    return () => {
-      clearInterval(timer);
-      window.speechSynthesis?.cancel();
-    };
-  }, [guideId, language]);
+    return () => clearInterval(timer);
+  }, [guideId]);
 
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+  useEffect(() => () => audioRef.current?.pause(), []);
 
   function chooseMood(id) {
     setWellness((current) => ({ ...current, checkin: id, checkinDate: today }));
   }
 
   function startGuide(id) {
-    window.speechSynthesis?.cancel();
+    const audio = audioRef.current;
+    if (!audio) return;
     if (guideId === id) {
-      offset.current = elapsed;
+      offset.current = audio.currentTime || elapsed;
+      audio.pause();
       setGuideId(null);
       return;
     }
-    if (track.current !== id) {
+    const same = track.current === id;
+    if (!same) {
       offset.current = 0;
       setElapsed(0);
       track.current = id;
+      audio.src = `/wellness/${id}.mp3`;
     }
+    const startAt = same ? offset.current : 0;
+    const play = () => {
+      try { audio.currentTime = startAt; } catch { /* metadata still loading */ }
+      audio.play().catch(() => {});
+    };
+    if (audio.readyState >= 1 && same) play();
+    else audio.addEventListener('loadedmetadata', play, { once: true });
     setGuideId(id);
   }
 
@@ -201,6 +195,7 @@ export default function BemEstar() {
         ))}
       </div>
 
+      <audio ref={audioRef} preload="none" />
       <h2 className="mb-3 mt-6 font-display text-2xl">{t('well.tools')}</h2>
       <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
         {GUIDES.map((item) => {
@@ -248,7 +243,7 @@ export default function BemEstar() {
           <div className="relative max-h-[85%] w-full max-w-[430px] overflow-y-auto rounded-t-[28px] bg-bg p-5 lg:max-w-lg lg:rounded-[28px]">
             <img src={recipe.image} alt="" className="h-40 w-full rounded-[20px] object-cover" />
             <h2 className="mt-3 font-display text-2xl">{t(`well.recipe.${recipe.id}`)}</h2>
-            <p className="text-sm text-coach">{t('well.min', { n: recipe.minutes })} · {t(`well.benefit.${recipe.id}`)}</p>
+            <p className="text-sm text-coach">{t('well.min', { n: recipe.minutes })} · {t(`well.yield.${recipe.id}`)} · {t(`well.benefit.${recipe.id}`)}</p>
             <h3 className="mb-2 mt-4 font-semibold">{t('well.ingredients')}</h3>
             <div className="grid gap-2">
               {t(`well.ing.${recipe.id}`).split('·').map((line) => {
@@ -256,12 +251,21 @@ export default function BemEstar() {
                 const on = packed[name];
                 return (
                   <button key={name} type="button" onClick={() => setPacked((current) => ({ ...current, [name]: !current[name] }))} className="flex items-center gap-3 rounded-2xl bg-white px-3 py-3 text-left shadow-card">
-                    <span className={`grid h-5 w-5 place-items-center rounded-full border-2 ${on ? 'border-magenta bg-magenta text-[10px] text-white' : 'border-rosaCard'}`}>{on ? '✓' : ''}</span>
+                    <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 ${on ? 'border-magenta bg-magenta text-[10px] text-white' : 'border-rosaCard'}`}>{on ? '✓' : ''}</span>
                     <span className="text-sm">{name}</span>
                   </button>
                 );
               })}
             </div>
+            <h3 className="mb-2 mt-4 font-semibold">{t('well.method')}</h3>
+            <ol className="grid gap-2">
+              {t(`well.step.${recipe.id}`).split('|').map((line, index) => (
+                <li key={line} className="flex gap-3 rounded-2xl bg-white px-3 py-3 text-sm leading-5 shadow-card">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-rosaPill text-xs font-semibold text-magenta">{index + 1}</span>
+                  <span>{line.trim()}</span>
+                </li>
+              ))}
+            </ol>
             <button type="button" onClick={() => setOpenRecipe(null)} className="mt-4 h-12 w-full rounded-full bg-magenta font-semibold text-white">{t('close')}</button>
           </div>
         </div>
