@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext';
 
 const GROUPS = ['protein', 'veg', 'fruit', 'grain', 'fat'];
 const DAYS = ['water', 'plate', 'slow', 'sleep', 'flex', 'cook'];
+const TEA_CARE = ['saojoao', 'alface', 'lavanda', 'tilia', 'kava', 'mulungu', 'lucialima', 'curcuma', 'louro', 'arruda'];
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=UBS';
 
 function Mark({ children }) {
@@ -78,6 +79,20 @@ export default function Dicas() {
           </article>
         ))}
       </div>
+
+      <section className="mt-6">
+        <h2 className="font-display text-2xl">{t('tips.teaK')}</h2>
+        <p className="mt-2 text-sm leading-6 text-coach">{t('tips.teaNote')}</p>
+        <Link to="/bem-estar" className="mt-2 inline-block text-sm font-semibold text-magenta">{t('tips.teaLink')}</Link>
+        <div className="mt-3 grid gap-2">
+          {TEA_CARE.map((id) => (
+            <article key={id} className="rounded-[24px] bg-yellowSoft px-4 py-3 shadow-card">
+              <h3 className="font-display text-lg leading-tight text-gold">{t(`well.recipe.${id}`)}</h3>
+              <p className="mt-1 text-sm leading-6">{t(`well.warn.${id}`)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="mt-6 rounded-[24px] border border-rosaCard bg-white p-4 shadow-card">
         <p className="text-sm leading-6">{t('tips.care')}</p>

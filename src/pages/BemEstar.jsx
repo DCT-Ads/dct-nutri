@@ -281,6 +281,12 @@ export default function BemEstar() {
                 </li>
               ))}
             </ol>
+            {t(`well.warn.${recipe.id}`) !== `well.warn.${recipe.id}` ? (
+              <p className="mt-4 rounded-2xl bg-yellowSoft px-3 py-3 text-sm leading-6 text-carbon">
+                <span className="font-semibold text-gold">{t('well.warnLabel')} </span>
+                {t(`well.warn.${recipe.id}`)}
+              </p>
+            ) : null}
             <button type="button" onClick={() => setOpenRecipe(null)} className="mt-4 h-12 w-full rounded-full bg-magenta font-semibold text-white">{t('close')}</button>
           </div>
         </div>
