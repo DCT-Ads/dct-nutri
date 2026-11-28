@@ -77,7 +77,7 @@ export default function BemEstar() {
       offset.current = 0;
       setElapsed(0);
       track.current = id;
-      audio.src = `/wellness/${id}.mp3`;
+      audio.src = `/wellness/${id}.mp3?v=rain`;
     }
     const startAt = same ? offset.current : 0;
     const play = () => {

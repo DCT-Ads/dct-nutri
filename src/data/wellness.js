@@ -53,7 +53,7 @@ const sleepEn = [
 
 const calmEs = [
   { at: 0, text: 'Pon una mano en el pecho. No tienes que resolver nada ahora.' },
-  { at: 50, text: 'Inhala cuatro. Sostén dos. Suelta seis.' },
+  { at: 50, text: 'Inhala 4, sostén 7, suelta 8. La campana marca el inicio y la salida.' },
   { at: 110, text: 'Nota los pies en el suelo, aunque estés sentada.' },
   { at: 170, text: 'La ansiedad es una ola. Tú eres más ancha que ella.' },
   { at: 230, text: 'Afloja la mandíbula. Otra vez, sin prisa.' },
@@ -62,7 +62,7 @@ const calmEs = [
 
 const calmPt = [
   { at: 0, text: 'Coloque uma mão no peito. Você não precisa resolver nada agora.' },
-  { at: 50, text: 'Inspire quatro. Segure dois. Solte seis.' },
+  { at: 50, text: 'Inspire 4, segure 7, solte 8. O sino marca o começo e a saída.' },
   { at: 110, text: 'Sinta os pés no chão, mesmo sentada.' },
   { at: 170, text: 'A ansiedade é uma onda. Você é mais larga que ela.' },
   { at: 230, text: 'Solte o maxilar. De novo, sem pressa.' },
@@ -71,7 +71,7 @@ const calmPt = [
 
 const calmEn = [
   { at: 0, text: 'Put a hand on your chest. You do not have to solve anything now.' },
-  { at: 50, text: 'Breathe in for four. Hold for two. Breathe out for six.' },
+  { at: 50, text: 'Breathe in for 4, hold for 7, out for 8. The bell marks the start and the release.' },
   { at: 110, text: 'Feel your feet on the floor, even if you are sitting.' },
   { at: 170, text: 'Anxiety is a wave. You are wider than it.' },
   { at: 230, text: 'Unclench your jaw. Again, without rushing.' },
