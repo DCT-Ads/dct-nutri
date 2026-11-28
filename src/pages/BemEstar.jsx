@@ -145,7 +145,7 @@ export default function BemEstar() {
       </section>
 
       <h2 className="mb-3 mt-6 font-display text-2xl">{t('well.protoK')}</h2>
-      <div className="no-scrollbar -mx-5 flex gap-3 overflow-x-auto px-5 pb-1">
+      <div className="grid gap-3 lg:grid-cols-3">
         {PROTOCOLS.map((protocol) => {
           const entry = board.protocols?.[protocol.id];
           const currentDay = entry?.start ? Math.min(protocol.days, daysSince(entry.start, today) + 1) : 1;
@@ -153,12 +153,12 @@ export default function BemEstar() {
           const done = doneDays(entry, protocol.tasks, protocol.days);
           const hot = RECOMMENDED[board.checkin] === protocol.id;
           return (
-            <article key={protocol.id} className={`w-[78%] shrink-0 rounded-[24px] border p-4 shadow-card ${hot ? 'border-magenta bg-rosaPill' : 'border-rosaCard bg-white'}`}>
+            <article key={protocol.id} className={`rounded-[24px] border p-4 shadow-card ${hot ? 'border-magenta bg-rosaPill' : 'border-rosaCard bg-white'}`}>
               <p className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: '#6FCF97' }}>{t('well.days', { n: protocol.days })}</p>
               <h3 className="mt-1 font-display text-xl leading-tight">{t(`well.proto.${protocol.id}.t`)}</h3>
               <p className="mt-1 text-sm text-coach">{t(`well.proto.${protocol.id}.d`)}</p>
               <p className="mt-3 text-xs font-semibold text-magentaText">{t('well.dayLine', { n: currentDay, total: protocol.days })}</p>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white">
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-bgTint">
                 <div className="h-full rounded-full bg-magenta" style={{ width: `${Math.min(100, (done / protocol.days) * 100)}%` }} />
               </div>
               <p className="mt-1 text-[11px] text-coach">{t('well.progress', { n: done, total: protocol.days })}</p>
@@ -179,14 +179,14 @@ export default function BemEstar() {
       </div>
 
       <h2 className="mb-3 mt-6 font-display text-2xl">{t('well.recipes')}</h2>
-      <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
+      <div className="flex flex-wrap gap-2">
         {FILTERS.map((id) => (
-          <button key={id} type="button" onClick={() => setFilter(id)} className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${filter === id ? 'bg-magenta text-white' : 'bg-white text-carbon shadow-card'}`}>
+          <button key={id} type="button" onClick={() => setFilter(id)} className={`rounded-full px-3 py-1.5 text-xs font-semibold ${filter === id ? 'bg-magenta text-white' : 'bg-white text-carbon shadow-card'}`}>
             {t(`well.filter.${id}`)}
           </button>
         ))}
       </div>
-      <div className="mt-3 grid gap-3">
+      <div className="mt-3 grid gap-3 lg:grid-cols-3">
         {recipes.map((item) => (
           <article key={item.id} className="overflow-hidden rounded-[24px] bg-white shadow-card">
             <img src={item.image} alt="" className="h-36 w-full object-cover" />
@@ -202,7 +202,7 @@ export default function BemEstar() {
       </div>
 
       <h2 className="mb-3 mt-6 font-display text-2xl">{t('well.tools')}</h2>
-      <div className="grid gap-3">
+      <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
         {GUIDES.map((item) => {
           const on = guideId === item.id;
           const left = Math.max(0, Math.ceil(item.minutes - elapsed / 60));
@@ -243,9 +243,9 @@ export default function BemEstar() {
       </section>
 
       {recipe ? (
-        <div className="fixed inset-0 z-50 flex justify-center">
+        <div className="fixed inset-0 z-50 flex items-end justify-center lg:items-center lg:p-8">
           <button type="button" className="absolute inset-0 bg-carbon/40" aria-label={t('close')} onClick={() => setOpenRecipe(null)} />
-          <div className="relative mt-auto max-h-[85%] w-full max-w-[430px] overflow-y-auto rounded-t-[28px] bg-bg p-5">
+          <div className="relative max-h-[85%] w-full max-w-[430px] overflow-y-auto rounded-t-[28px] bg-bg p-5 lg:max-w-lg lg:rounded-[28px]">
             <img src={recipe.image} alt="" className="h-40 w-full rounded-[20px] object-cover" />
             <h2 className="mt-3 font-display text-2xl">{t(`well.recipe.${recipe.id}`)}</h2>
             <p className="text-sm text-coach">{t('well.min', { n: recipe.minutes })} · {t(`well.benefit.${recipe.id}`)}</p>

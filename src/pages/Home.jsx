@@ -109,7 +109,8 @@ export default function Home() {
 
       <WeekStrip dates={weekDates} phrase={phrase} />
 
-      <Card className="mt-4">
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <Card>
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-full bg-turqCard text-xl">💧</span>
           <div className="min-w-0 flex-1">
@@ -123,7 +124,7 @@ export default function Home() {
         </div>
       </Card>
 
-      <Card className="mt-4">
+      <Card>
         <div className="mb-2 flex items-start justify-between gap-3">
           <div>
             <p className="font-semibold">{t('home.calories')}</p>
@@ -138,9 +139,10 @@ export default function Home() {
         </div>
         <Link to="/dieta" className="mt-3 inline-block text-sm font-semibold text-magenta">{t('home.summaryLink')}</Link>
       </Card>
+      </div>
 
       <h2 className="mb-3 mt-6 font-display text-[26px]">{t('home.explore')}</h2>
-      <div className="grid gap-3">
+      <div className="grid gap-3 lg:grid-cols-2">
         <Link to="/dieta" className="flex items-center gap-3 rounded-[28px] bg-turqCard p-5 shadow-card">
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-semibold tracking-wide text-turquesaDark">{t('home.nutriK')}</p>

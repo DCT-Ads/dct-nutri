@@ -22,7 +22,7 @@ function List() {
     <div>
       <DietaTabs />
       <PageTitle kicker={t('rec.k')} title={t('tab.recipes')} />
-      <div className="grid gap-3">
+      <div className="grid gap-3 lg:grid-cols-3">
         {recipes.map((recipe) => (
           <article key={recipe.id} className="overflow-hidden rounded-[28px] bg-white shadow-card">
             <Link to={`/dieta/recetas/${recipe.id}`} className={`relative block h-36 overflow-hidden bg-gradient-to-br ${TONE[recipe.tone]} p-4`}>

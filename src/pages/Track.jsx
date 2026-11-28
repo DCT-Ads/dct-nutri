@@ -41,7 +41,7 @@ export default function Track({ category }) {
       <div className="mb-4">
         <WeekStrip dates={dates} phrase={copy.phrase} />
       </div>
-      <div className="grid gap-3">
+      <div className="grid gap-3 lg:grid-cols-2">
         {items.map((item) => (
           <Link key={item.id} to={`/entreno/${item.id}`}>
             <Card>

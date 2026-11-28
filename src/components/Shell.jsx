@@ -42,9 +42,9 @@ function Icon({ name, active }) {
 
 function Sheet({ title, children, onClose, closeLabel }) {
   return (
-    <div className="fixed inset-0 z-50 flex justify-center">
+    <div className="fixed inset-0 z-50 flex items-end justify-center lg:items-center lg:p-6">
       <button type="button" className="absolute inset-0 bg-carbon/40" aria-label={closeLabel} onClick={onClose} />
-      <div className="relative mt-auto w-full max-w-[430px] rounded-t-[28px] bg-white px-5 pb-8 pt-5 shadow-card">
+      <div className="relative w-full max-w-[430px] rounded-t-[28px] bg-white px-5 pb-8 pt-5 shadow-card lg:max-w-md lg:rounded-[28px]">
         <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-bgTint" />
         <h2 className="mb-4 font-display text-2xl text-carbon">{title}</h2>
         {children}
@@ -62,7 +62,7 @@ export default function Shell() {
     : null;
   const playing = new URLSearchParams(location.search).get('play') === '1';
   const showNav = onboarded && location.pathname !== '/' && !playing;
-  const showFab = showNav && !location.pathname.startsWith('/dieta/escanear');
+  const showFab = showNav && !location.pathname.startsWith('/dieta/escanear') && location.pathname !== '/bem-estar';
 
   function activeTab(tab) {
     if (workout) {
@@ -77,9 +77,29 @@ export default function Shell() {
 
   return (
     <div className="flex h-dvh justify-center bg-[#EDE7EA]">
-      <div className="relative h-dvh w-full max-w-[430px] overflow-hidden bg-bg shadow-[0_0_0_1px_rgba(58,35,54,0.05)]">
+      <div className={`relative flex h-dvh w-full overflow-hidden bg-bg shadow-[0_0_0_1px_rgba(58,35,54,0.05)] ${showNav ? 'max-w-[430px] lg:max-w-none' : 'max-w-[430px]'}`}>
+        {showNav ? (
+          <aside className="hidden h-full w-[248px] shrink-0 flex-col border-r border-black/5 bg-white lg:flex">
+            <div className="flex items-center gap-3 px-5 pb-2 pt-6">
+              <img src="/logo.png" alt="" className="h-11 w-11 rounded-xl object-cover" />
+              <p className="font-display text-xl leading-none">DCT Nutri</p>
+            </div>
+            <nav className="mt-4 grid gap-1 px-3">
+              {TABS.map((tab) => {
+                const on = activeTab(tab);
+                return (
+                  <NavLink key={tab.to} to={tab.to} className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold ${on ? 'bg-rosaPill text-magenta' : 'text-carbon'}`}>
+                    <Icon name={tab.icon} active={on} />
+                    {t(tab.key)}
+                  </NavLink>
+                );
+              })}
+            </nav>
+          </aside>
+        ) : null}
+        <div className="relative h-full min-w-0 flex-1">
         <div className="no-scrollbar h-full overflow-y-auto">
-          <div className={showNav ? 'px-5 pb-28 pt-4' : 'min-h-full'}>
+          <div className={showNav ? 'px-5 pb-28 pt-4 lg:mx-auto lg:w-full lg:max-w-[1100px] lg:px-8 lg:pb-12 lg:pt-6' : 'min-h-full'}>
             <Outlet />
           </div>
         </div>
@@ -88,7 +108,7 @@ export default function Shell() {
             type="button"
             aria-label="Agregar comida"
             onClick={() => setSheet('add')}
-            className="absolute bottom-[84px] right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-magenta text-white shadow-cta"
+            className="absolute bottom-[84px] right-4 z-30 grid h-14 w-14 place-items-center rounded-full bg-magenta text-white shadow-cta lg:bottom-8 lg:right-8"
           >
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
               <path d="M12 5v14M5 12h14" stroke="white" strokeWidth="2.6" strokeLinecap="round" />
@@ -96,16 +116,16 @@ export default function Shell() {
           </button>
         ) : null}
         {showNav ? (
-          <nav className="absolute inset-x-0 bottom-0 z-20 border-t border-black/5 bg-white/95 backdrop-blur">
-            <div className="no-scrollbar flex overflow-x-auto px-0.5 pb-[max(6px,env(safe-area-inset-bottom))] pt-1">
+          <nav className="absolute inset-x-0 bottom-0 z-20 border-t border-black/5 bg-white/95 backdrop-blur lg:hidden">
+            <div className="flex px-0.5 pb-[max(6px,env(safe-area-inset-bottom))] pt-1">
               {TABS.map((tab) => {
                 const on = activeTab(tab);
                 return (
-                  <NavLink key={tab.to} to={tab.to} className="flex w-[54px] shrink-0 flex-col items-center gap-0.5 py-1.5">
+                  <NavLink key={tab.to} to={tab.to} className="flex min-w-0 flex-1 flex-col items-center gap-0.5 py-1.5">
                     <span className={`grid h-7 w-9 place-items-center rounded-full ${on ? 'bg-rosaPill' : ''}`}>
                       <Icon name={tab.icon} active={on} />
                     </span>
-                    <span className={`max-w-full truncate text-[9px] font-medium ${on ? 'text-magenta' : 'text-gris'}`}>{t(tab.key)}</span>
+                    <span className={`w-full truncate text-center text-[8px] font-medium leading-tight ${on ? 'text-magenta' : 'text-gris'}`}>{t(tab.key)}</span>
                   </NavLink>
                 );
               })}
@@ -138,6 +158,7 @@ export default function Shell() {
             {installEvent ? <p className="mt-3 text-sm text-magentaText">{t('sheet.bellInstall')}</p> : null}
           </Sheet>
         ) : null}
+        </div>
       </div>
     </div>
   );
