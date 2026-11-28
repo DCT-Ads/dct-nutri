@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DCT Nutri · LUMORA</title>
+    <title>DCT Nutri</title>
     <meta
       name="description"
-      content="Portal LUMORA do DCT Nutri. Treino para bumbum de pêssego, barriga tanquinho e pernas contornadas, dieta e o desafio Seca em 21 dias. Assinatura de R$ 19,90 por mês."
+      content="DCT Nutri. Treino para bumbum de pêssego, barriga tanquinho e pernas contornadas, dieta e o desafio Seca em 21 dias. Assinatura de R$ 19,90 por mês."
     />
     <meta name="theme-color" content="#FCF3F7" />
     <link rel="icon" href="/logo.png" type="image/png" />
@@ -31,7 +31,9 @@
         --gold: #a8821f;
         --green: #1f7a4d;
         --shadow: 0 10px 28px rgba(58, 35, 54, 0.07);
-        --cta: 0 10px 22px rgba(229, 25, 141, 0.28);
+        --leaf: #3d7a45;
+        --leaf-deep: #234628;
+        --cta: 0 12px 26px rgba(35, 70, 40, 0.28);
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
@@ -65,11 +67,8 @@
         justify-content: space-between;
         gap: 16px;
       }
-      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-      .brand img { width: 44px; height: 44px; border-radius: 14px; }
-      .brand-name { display: flex; flex-direction: column; line-height: 1.05; }
-      .brand-name span { color: var(--magenta); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; }
-      .brand-name strong { font-family: Fredoka, system-ui, sans-serif; font-size: 1.15rem; letter-spacing: -0.02em; }
+      .brand { display: flex; align-items: center; text-decoration: none; }
+      .brand img { width: 64px; height: 64px; border-radius: 18px; }
       .top-cta { display: flex; align-items: center; gap: 14px; }
       .price-pill {
         margin: 0;
@@ -84,16 +83,16 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: var(--magenta);
+        background: linear-gradient(180deg, var(--leaf), var(--leaf-deep));
         color: white;
         text-decoration: none;
         font-weight: 700;
         border-radius: 999px;
-        padding: 14px 22px;
+        padding: 16px 26px;
         box-shadow: var(--cta);
       }
-      .btn:hover { background: var(--magenta-dark); }
-      .btn.light { background: white; color: var(--magenta); box-shadow: none; }
+      .btn:hover { background: var(--leaf-deep); }
+      .btn.light { background: linear-gradient(180deg, var(--leaf), var(--leaf-deep)); color: white; }
       .hero { display: grid; gap: 28px; padding: 36px 0 10px; }
       .kicker {
         margin: 0 0 8px;
@@ -104,7 +103,8 @@
         text-transform: uppercase;
       }
       h1, h2, h3 { font-family: Fredoka, system-ui, sans-serif; letter-spacing: -0.03em; line-height: 1.08; margin: 0; }
-      h1 { font-size: clamp(2.3rem, 6vw, 4.5rem); max-width: 11ch; }
+      h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); max-width: 12ch; }
+      .hero .kicker { text-transform: none; letter-spacing: 0.04em; font-size: 1rem; color: var(--leaf-deep); }
       .lead { font-size: 1.05rem; color: var(--muted); max-width: 42rem; }
       .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
       .fine { color: var(--muted); font-size: 0.84rem; margin: 10px 0 0; }
@@ -246,11 +246,7 @@
     <header class="top">
       <div class="top-inner">
         <a class="brand" href="/LUMORA">
-          <img src="/logo.png" alt="Logo DCT Nutri" width="44" height="44" />
-          <span class="brand-name">
-            <span>LUMORA</span>
-            <strong>DCT Nutri</strong>
-          </span>
+          <img src="/logo.png" alt="DCT Nutri" width="64" height="64" />
         </a>
         <div class="top-cta">
           <p class="price-pill">R$ 19,90/mês</p>
@@ -262,10 +258,10 @@
     <main>
       <div class="wrap hero">
         <div>
-          <p class="kicker">Portal de chegada · LUMORA</p>
-          <h1>Bumbum de pêssego, barriga tanquinho e pernas contornadas.</h1>
+          <p class="kicker">Sem julgamento</p>
+          <h1>Seu espaço, seu ritmo</h1>
           <p class="lead">
-            Este é o portal do DCT Nutri. Aqui está o treino, a dieta, o desafio Seca em 21 dias e o canto de saúde e bem-estar. Você escolhe o nível e segue no seu tempo. Sem julgamento.
+            O aplicativo junta o treino do dia, a alimentação e o desafio de 21 dias. Você escolhe o nível e segue no seu tempo.
           </p>
           <div class="hero-actions">
             <a class="btn" href="https://pay.cakto.com.br/38kmubs_1381231">Quero o DCT Nutri por R$ 19,90/mês</a>
@@ -432,7 +428,7 @@
     </main>
 
     <footer class="wrap">
-      DCT Nutri · LUMORA<br />
+      DCT Nutri<br />
       Dúvidas: <a href="mailto:lorynbegui@gmail.com">lorynbegui@gmail.com</a>
       <p class="fine">
         Plano alimentar para maiores de 18 anos. Orientação geral: não substitui um profissional de saúde. A foto do prato é uma estimativa.
