@@ -7,7 +7,9 @@ alwaysApply: true
 
 A Lumora é o site de origem. O nome LUMORA entra somente no endereço, para a pessoa saber de onde vem. Exemplo: `https://dct-nutri.vercel.app/LUMORA`.
 
-- Não escreva LUMORA no topo, no rodapé, no título visível nem ao lado da logo.
+- No rodapé do aplicativo, a linha é exatamente Lumora Digital Agency.
+- Não escreva esse nome no topo, no título visível nem ao lado da logo.
+- A página de vendas não escreve o nome. LUMORA continua só no endereço /LUMORA.
 - A logo da página fica a logo normal do DCT Nutri, sem texto extra ao lado.
 - O app continua se chamando DCT Nutri.
 - O link de acesso depois da compra continua `https://dct-nutri.vercel.app`.

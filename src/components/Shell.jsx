@@ -99,6 +99,7 @@ export default function Shell() {
                 );
               })}
             </nav>
+            <p className="mt-auto px-5 pb-6 text-center text-[11px] leading-tight text-gris">Lumora Digital Agency</p>
           </aside>
         ) : null}
         <div className="relative h-full min-w-0 flex-1">
@@ -121,6 +122,7 @@ export default function Shell() {
         ) : null}
         {showNav ? (
           <nav className="absolute inset-x-0 bottom-0 z-20 border-t border-black/5 bg-white/95 backdrop-blur lg:hidden">
+            <p className="pt-1.5 text-center text-[10px] leading-tight text-gris">Lumora Digital Agency</p>
             <div className="flex px-0.5 pb-[max(6px,env(safe-area-inset-bottom))] pt-1">
               {TABS.map((tab) => {
                 const on = activeTab(tab);
