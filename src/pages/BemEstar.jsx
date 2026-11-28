@@ -193,6 +193,16 @@ export default function BemEstar() {
           </article>
         ))}
       </div>
+      {filter === 'all' || filter === 'tea' || filter === 'sleep' ? (
+        <section className="mt-3 rounded-[24px] bg-white p-4 shadow-card">
+          <h3 className="font-display text-xl">{t('well.brew')}</h3>
+          <div className="mt-3 grid gap-2">
+            {['time', 'infuse', 'sugar', 'caffeine'].map((id) => (
+              <p key={id} className="rounded-2xl bg-bg px-3 py-3 text-sm leading-6">{t(`well.brew.${id}`)}</p>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <audio ref={audioRef} preload="none" />
       <h2 className="mb-3 mt-6 font-display text-2xl">{t('well.tools')}</h2>
@@ -243,6 +253,12 @@ export default function BemEstar() {
             <img src={recipe.image} alt="" className="h-40 w-full rounded-[20px] object-cover" />
             <h2 className="mt-3 font-display text-2xl">{t(`well.recipe.${recipe.id}`)}</h2>
             <p className="text-sm text-coach">{t('well.min', { n: recipe.minutes })} · {t(`well.yield.${recipe.id}`)} · {t(`well.benefit.${recipe.id}`)}</p>
+            {t(`well.help.${recipe.id}`) !== `well.help.${recipe.id}` ? (
+              <p className="mt-3 text-sm leading-6"><span className="font-semibold">{t('well.helpLabel')}</span> {t(`well.help.${recipe.id}`)}</p>
+            ) : null}
+            {t(`well.taste.${recipe.id}`) !== `well.taste.${recipe.id}` ? (
+              <p className="mt-1 text-sm leading-6 text-coach"><span className="font-semibold text-carbon">{t('well.tasteLabel')}</span> {t(`well.taste.${recipe.id}`)}</p>
+            ) : null}
             <h3 className="mb-2 mt-4 font-semibold">{t('well.ingredients')}</h3>
             <div className="grid gap-2">
               {t(`well.ing.${recipe.id}`).split('·').map((line) => {

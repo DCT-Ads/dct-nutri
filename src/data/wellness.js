@@ -16,13 +16,16 @@ export const PROTOCOLS = [
 export const FUNCTIONAL = [
   { id: 'shot', tags: ['anti', 'free'], minutes: 5, image: '/wellness/shot.jpg' },
   { id: 'marmita', tags: ['meal', 'anti', 'free'], minutes: 25, image: '/wellness/marmita.jpg' },
-  { id: 'cha', tags: ['sleep', 'free'], minutes: 8, image: '/wellness/cha.jpg' },
+  { id: 'cha', tags: ['tea', 'sleep', 'free'], minutes: 8, image: '/wellness/cha.jpg' },
+  { id: 'cidreira', tags: ['tea', 'sleep', 'free'], minutes: 8, image: '/wellness/cidreira.jpg' },
+  { id: 'passiflora', tags: ['tea', 'sleep', 'free'], minutes: 8, image: '/wellness/passiflora.jpg' },
+  { id: 'valeriana', tags: ['tea', 'sleep', 'free'], minutes: 10, image: '/wellness/valeriana.jpg' },
   { id: 'aveia', tags: ['meal', 'free'], minutes: 10, image: '/wellness/aveia.jpg' },
   { id: 'salmao', tags: ['meal', 'anti', 'free'], minutes: 20, image: '/wellness/salmao.jpg' },
   { id: 'leite', tags: ['sleep', 'free'], minutes: 10, image: '/wellness/leite.jpg' },
 ];
 
-export const FILTERS = ['all', 'meal', 'anti', 'free', 'sleep'];
+export const FILTERS = ['all', 'tea', 'meal', 'anti', 'free', 'sleep'];
 
 const sleepEs = [
   { at: 0, text: 'Acuéstate y suelta los hombros. Este rato es tuyo.' },
