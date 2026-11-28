@@ -92,6 +92,7 @@ function initialStore() {
       recipeWeek: defaultRecipeWeek,
       shoppingChecked: {},
       seca: emptySeca,
+      wellness: emptyWellness,
       language: detectLanguage(),
       circleMembers: defaultCircle,
       reminders: DEFAULT_REMINDERS,
@@ -109,6 +110,7 @@ function initialStore() {
     recipeWeek: Array.isArray(saved.recipeWeek) ? saved.recipeWeek : defaultRecipeWeek,
     shoppingChecked: saved.shoppingChecked && typeof saved.shoppingChecked === 'object' ? saved.shoppingChecked : {},
     seca: { ...emptySeca, ...(saved.seca || {}) },
+    wellness: { ...emptyWellness, ...(saved.wellness || {}), protocols: saved.wellness?.protocols || {}, night: saved.wellness?.night || emptyWellness.night },
     language: saved.language || detectLanguage(),
     circleMembers: Array.isArray(saved.circleMembers) ? saved.circleMembers : defaultCircle,
     reminders: { ...DEFAULT_REMINDERS, ...(saved.reminders || {}) },
@@ -125,6 +127,13 @@ function writeStore(payload) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(slim)); } catch { /* the phone is full */ }
   }
 }
+
+const emptyWellness = {
+  checkin: '',
+  checkinDate: '',
+  protocols: {},
+  night: { date: '', checks: {} },
+};
 
 const emptySeca = {
   active: false,
@@ -148,6 +157,7 @@ export function AppProvider({ children }) {
   const [recipeWeek, setRecipeWeek] = useState(boot.recipeWeek);
   const [shoppingChecked, setShoppingChecked] = useState(boot.shoppingChecked);
   const [seca, setSeca] = useState(boot.seca);
+  const [wellness, setWellness] = useState(boot.wellness);
   const [installEvent, setInstallEvent] = useState(null);
   const [sheet, setSheet] = useState(null);
   const [language, setLanguage] = useState(boot.language);
@@ -179,12 +189,13 @@ export function AppProvider({ children }) {
       recipeWeek,
       shoppingChecked,
       seca,
+      wellness,
       language,
       circleMembers,
       reminders,
       circleCode,
     });
-  }, [onboarded, profile, waterMl, waterDate, workoutsDone, diary, weightLog, recipeWeek, shoppingChecked, seca, language, circleMembers, reminders, circleCode]);
+  }, [onboarded, profile, waterMl, waterDate, workoutsDone, diary, weightLog, recipeWeek, shoppingChecked, seca, wellness, language, circleMembers, reminders, circleCode]);
 
   useEffect(() => {
     if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return undefined;
@@ -381,6 +392,7 @@ export function AppProvider({ children }) {
       setRecipeWeek(defaultRecipeWeek);
       setShoppingChecked({});
       setSeca(emptySeca);
+      setWellness(emptyWellness);
       setSheet(null);
       setCircleMembers(defaultCircle);
       setReminders(DEFAULT_REMINDERS);
@@ -407,6 +419,8 @@ export function AppProvider({ children }) {
       recipeWeek,
       shoppingChecked,
       seca,
+      wellness,
+      setWellness,
       plan,
       targets,
       streak,
@@ -438,7 +452,7 @@ export function AppProvider({ children }) {
       reminders,
       setReminder,
     };
-  }, [language, onboarded, profile, waterMl, workoutsDone, diary, todayDiary, consumed, weightLog, recipeWeek, shoppingChecked, seca, plan, targets, streak, today, installEvent, sheet, circleMembers, circleCode, reminders]);
+  }, [language, onboarded, profile, waterMl, workoutsDone, diary, todayDiary, consumed, weightLog, recipeWeek, shoppingChecked, seca, wellness, plan, targets, streak, today, installEvent, sheet, circleMembers, circleCode, reminders]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

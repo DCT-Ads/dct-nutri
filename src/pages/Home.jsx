@@ -162,6 +162,12 @@ export default function Home() {
           <p className="text-sm text-coach">{t('home.legsText')}</p>
           <p className="mt-3 text-sm font-semibold">{t('home.trainCta')}</p>
         </Link>
+        <Link to="/bem-estar" className="rounded-[28px] bg-white p-5 shadow-card">
+          <p className="text-[11px] font-semibold tracking-wide text-magentaText">{t('home.wellK')}</p>
+          <h3 className="font-display text-[26px]">{t('home.well')}</h3>
+          <p className="text-sm text-coach">{t('home.wellText')}</p>
+          <p className="mt-3 text-sm font-semibold">{t('home.wellCta')}</p>
+        </Link>
         <Link to="/dieta/seca-21-dias" className="rounded-[28px] bg-yellowSoft p-5 shadow-card">
           <p className="text-[11px] font-semibold tracking-wide text-gold">{t('home.secaK')}</p>
           <h3 className="font-display text-[26px]">{t('home.seca')} 🔥</h3>

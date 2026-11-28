@@ -9,6 +9,7 @@ const TABS = [
   { to: '/pernas', key: 'nav.legs', icon: 'legs' },
   { to: '/abdomen', key: 'nav.abs', icon: 'abs' },
   { to: '/progreso', key: 'nav.progress', icon: 'chart' },
+  { to: '/bem-estar', key: 'nav.well', icon: 'well' },
   { to: '/perfil', key: 'nav.profile', icon: 'user' },
 ];
 
@@ -32,6 +33,9 @@ function Icon({ name, active }) {
   }
   if (name === 'chart') {
     return <svg width="22" height="22" viewBox="0 0 24 24"><path {...common} d="M4 19h16M7 16v-4M12 16V7M17 16v-6" /></svg>;
+  }
+  if (name === 'well') {
+    return <svg width="22" height="22" viewBox="0 0 24 24"><path {...common} d="M12 20s-6-3.6-6-8a3.4 3.4 0 0 1 6-2 3.4 3.4 0 0 1 6 2c0 4.4-6 8-6 8z" /><path d="M8 8c1.2-2 2.2-2.6 3-2" stroke="#6FCF97" strokeWidth="1.8" strokeLinecap="round" fill="none" /></svg>;
   }
   return <svg width="22" height="22" viewBox="0 0 24 24"><path {...common} d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zM5 20a7 7 0 0 1 14 0" /></svg>;
 }
@@ -93,11 +97,11 @@ export default function Shell() {
         ) : null}
         {showNav ? (
           <nav className="absolute inset-x-0 bottom-0 z-20 border-t border-black/5 bg-white/95 backdrop-blur">
-            <div className="grid grid-cols-7 px-0.5 pb-[max(6px,env(safe-area-inset-bottom))] pt-1">
+            <div className="no-scrollbar flex overflow-x-auto px-0.5 pb-[max(6px,env(safe-area-inset-bottom))] pt-1">
               {TABS.map((tab) => {
                 const on = activeTab(tab);
                 return (
-                  <NavLink key={tab.to} to={tab.to} className="flex min-w-0 flex-col items-center gap-0.5 py-1.5">
+                  <NavLink key={tab.to} to={tab.to} className="flex w-[54px] shrink-0 flex-col items-center gap-0.5 py-1.5">
                     <span className={`grid h-7 w-9 place-items-center rounded-full ${on ? 'bg-rosaPill' : ''}`}>
                       <Icon name={tab.icon} active={on} />
                     </span>

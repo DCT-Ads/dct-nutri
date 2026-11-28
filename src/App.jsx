@@ -17,6 +17,7 @@ import Seca from './pages/Seca';
 import Escanear from './pages/Escanear';
 import Progreso from './pages/Progreso';
 import Perfil from './pages/Perfil';
+import BemEstar from './pages/BemEstar';
 
 export default function App() {
   return (
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="/dieta/seca-21-dias" element={<Gate><Seca /></Gate>} />
         <Route path="/dieta/escanear" element={<Gate><Escanear /></Gate>} />
         <Route path="/progreso" element={<Gate><Progreso /></Gate>} />
+        <Route path="/bem-estar" element={<Gate><BemEstar /></Gate>} />
         <Route path="/perfil" element={<Gate><Perfil /></Gate>} />
         <Route path="*" element={<Gate><Home /></Gate>} />
       </Route>
