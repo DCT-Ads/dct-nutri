@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { searchFoods } from '../data/foods';
+import { findWorkout } from '../data/workouts';
 import { DietaTabs, MacroChips, PageTitle } from '../components/ui';
 import { useApp } from '../context/AppContext';
 import { formatKcal, mealByHour } from '../lib/format';
@@ -30,8 +31,33 @@ function labelDate(iso, language) {
 
 const MEALS = ['desayuno', 'almuerzo', 'merienda', 'cena'];
 
+function DayRing({ eaten, goal, left, labelAte, labelLeft }) {
+  const size = 168;
+  const stroke = 14;
+  const radius = (size - stroke) / 2;
+  const turn = 2 * Math.PI * radius;
+  const ratio = goal > 0 ? Math.min(1, eaten / goal) : 0;
+  const drawn = turn * ratio;
+  return (
+    <div className="flex flex-col items-center">
+      <div className="relative grid place-items-center" style={{ width: size, height: size }}>
+        <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
+          <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#F6D5E6" strokeWidth={stroke} />
+          <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#E5198D" strokeWidth={stroke} strokeLinecap="round" strokeDasharray={`${drawn} ${turn - drawn}`} />
+        </svg>
+        <div className="absolute text-center">
+          <p className="font-display text-4xl leading-none text-carbon">{formatKcal(eaten)}</p>
+          <p className="mt-1 text-xs font-semibold text-coach">{labelAte}</p>
+        </div>
+      </div>
+      <p className="mt-3 font-display text-3xl leading-none text-carbon">{formatKcal(left)}</p>
+      <p className="mt-1 text-xs font-semibold text-coach">{labelLeft}</p>
+    </div>
+  );
+}
+
 export default function Comidas() {
-  const { diary, today, consumed, plan, addFood, removeFood, updateFood, language, t, tr } = useApp();
+  const { diary, today, consumed, plan, targets, profile, waterMl, workoutsDone, addWater, addFood, removeFood, updateFood, language, t, tr } = useApp();
   const [params] = useSearchParams();
   const [query, setQuery] = useState('');
   const [logQuery, setLogQuery] = useState('');
@@ -98,6 +124,71 @@ export default function Comidas() {
           );
         })}
       </div>
+
+      {period === 'today' ? (
+        <section className="mt-2 rounded-[28px] bg-white p-5 shadow-card">
+          <DayRing
+            eaten={consumed.kcal}
+            goal={plan.target}
+            left={Math.max(0, plan.target - consumed.kcal)}
+            labelAte={t('diary.ate')}
+            labelLeft={t('diary.left')}
+          />
+          <div className="mt-5 grid grid-cols-2 gap-2">
+            <div className="rounded-2xl bg-bgTint px-3 py-3 text-center">
+              <p className="font-display text-2xl leading-none">{(waterMl / 1000).toFixed(1).replace('.', ',')}</p>
+              <p className="mt-1 text-[11px] font-semibold text-coach">{t('diary.water')}</p>
+              <button type="button" onClick={() => addWater(250)} className="mt-2 rounded-full bg-magenta px-3 py-1 text-[11px] font-semibold text-white">+ 250 ml</button>
+            </div>
+            <div className="rounded-2xl bg-bgTint px-3 py-3 text-center">
+              <p className="font-display text-2xl leading-none">{(() => {
+                const mins = workoutsDone.filter((item) => item.date === today).reduce((sum, item) => sum + (findWorkout(item.id)?.minutes || 0), 0);
+                return `${Math.floor(mins / 60)}h ${mins % 60}m`;
+              })()}</p>
+              <p className="mt-1 text-[11px] font-semibold text-coach">{t('diary.move')}</p>
+            </div>
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {[
+              ['protein', 'macros.protein'],
+              ['carbs', 'macros.carbs'],
+              ['fat', 'macros.fat'],
+            ].map(([key, label]) => (
+              <div key={key} className="rounded-2xl bg-bgTint px-2 py-3 text-center">
+                <p className="font-display text-xl leading-none">{Math.round(consumed[key] || 0)}<span className="text-xs"> g</span></p>
+                <p className="mt-1 text-[11px] font-semibold text-coach">{t(label)}</p>
+                <p className="text-[11px] text-gris">{t('diary.weightGoal')} {targets[key]} g</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-2">
+            {MEALS.map((id) => {
+              const items = diary.filter((item) => item.date === today && item.meal === id);
+              const kcal = items.reduce((sum, item) => sum + (item.kcal || 0), 0);
+              return (
+                <div key={id} className="flex items-center gap-3 rounded-2xl bg-bgTint px-3 py-2">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold">{t(`meal.${id}`)}</p>
+                    <p className="truncate text-xs text-coach">{items.length ? items.map((item) => tr(item.name)).join(', ') : '—'}</p>
+                  </div>
+                  <p className="text-sm font-semibold">{formatKcal(kcal)}</p>
+                  <button type="button" aria-label={t('diary.add')} onClick={() => { setMeal(id); setOpen(true); }} className="grid h-8 w-8 place-items-center rounded-full bg-magenta text-lg leading-none text-white">+</button>
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <div className="rounded-2xl bg-bgTint px-3 py-3 text-center">
+              <p className="font-display text-2xl leading-none">{String(profile.weightKg).replace('.', ',')} kg</p>
+              <p className="mt-1 text-[11px] font-semibold text-coach">{t('diary.weightNow')}</p>
+            </div>
+            <div className="rounded-2xl bg-bgTint px-3 py-3 text-center">
+              <p className="font-display text-2xl leading-none">{String(profile.goalKg).replace('.', ',')} kg</p>
+              <p className="mt-1 text-[11px] font-semibold text-coach">{t('diary.weightGoal')}</p>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {selected ? (
         <div className="fixed inset-0 z-50 flex justify-center">
