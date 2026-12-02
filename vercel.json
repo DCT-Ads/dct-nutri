@@ -4,6 +4,10 @@
     { "source": "/LUMORA/", "destination": "/lumora.html" },
     { "source": "/lumora", "destination": "/lumora.html" },
     { "source": "/lumora/", "destination": "/lumora.html" },
+    { "source": "/LUMORA-UNICO", "destination": "/unico.html" },
+    { "source": "/LUMORA-UNICO/", "destination": "/unico.html" },
+    { "source": "/lumora-unico", "destination": "/unico.html" },
+    { "source": "/lumora-unico/", "destination": "/unico.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
